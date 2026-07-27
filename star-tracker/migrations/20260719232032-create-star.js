@@ -14,9 +14,9 @@ module.exports = {
         allowNull: false
       },
       size: {
-        type: Sequelize.INTEGER,
-        allowNull: false
-      },
+  type: Sequelize.STRING,
+  allowNull: false
+},
       description: {
         type: Sequelize.TEXT,
         allowNull: false

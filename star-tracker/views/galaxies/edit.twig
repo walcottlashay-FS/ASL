@@ -1,0 +1,85 @@
+{% extends "layout.twig" %}
+
+{% block content %}
+<section class="form-page">
+  <div class="form-heading">
+    <p class="eyebrow">EDIT GALAXY</p>
+    <h1>Edit {{ galaxy.name }}</h1>
+    <p>Update the galaxy’s information or upload a new image.</p>
+  </div>
+
+  <form
+    class="resource-form"
+    action="/galaxies/{{ galaxy.id }}?_method=PUT"
+    method="POST"
+    enctype="multipart/form-data"
+  >
+    <div class="form-group">
+      <label for="name">Galaxy Name</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        value="{{ galaxy.name }}"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="size">Size</label>
+      <input
+        id="size"
+        name="size"
+        type="number"
+        min="1"
+        value="{{ galaxy.size }}"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        rows="5"
+        required
+      >{{ galaxy.description }}</textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="image">Replace Galaxy Image</label>
+
+      {% if galaxy.image %}
+        <img
+          class="form-image-preview"
+          src="{{ galaxy.image }}"
+          alt="{{ galaxy.name }}"
+        >
+      {% endif %}
+
+      <input
+        id="image"
+        name="image"
+        type="file"
+        accept="image/*"
+      >
+
+      <small>Leave this empty to keep the current image.</small>
+    </div>
+
+    <div class="form-actions">
+      <button class="button primary-button" type="submit">
+        Save Changes
+      </button>
+
+      <a
+        class="button secondary-button"
+        href="/galaxies/{{ galaxy.id }}"
+      >
+        Cancel
+      </a>
+    </div>
+  </form>
+</section>
+{% endblock %}

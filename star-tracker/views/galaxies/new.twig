@@ -1,0 +1,70 @@
+{% extends "layout.twig" %}
+
+{% block content %}
+<section class="form-page">
+  <div class="form-heading">
+    <p class="eyebrow">NEW GALAXY</p>
+    <h1>Add a Galaxy</h1>
+    <p>Enter the galaxy details and optionally upload an image.</p>
+  </div>
+
+  <form
+    class="resource-form"
+    action="/galaxies"
+    method="POST"
+    enctype="multipart/form-data"
+  >
+    <div class="form-group">
+      <label for="name">Galaxy Name</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="size">Size</label>
+      <input
+        id="size"
+        name="size"
+        type="number"
+        min="1"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        rows="5"
+        required
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="image">Galaxy Image</label>
+      <input
+        id="image"
+        name="image"
+        type="file"
+        accept="image/*"
+      >
+      <small>Optional. Maximum file size: 5 MB.</small>
+    </div>
+
+    <div class="form-actions">
+      <button class="button primary-button" type="submit">
+        Create Galaxy
+      </button>
+
+      <a class="button secondary-button" href="/galaxies">
+        Cancel
+      </a>
+    </div>
+  </form>
+</section>
+{% endblock %}

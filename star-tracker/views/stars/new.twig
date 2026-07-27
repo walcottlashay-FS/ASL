@@ -1,0 +1,83 @@
+{% extends "layout.twig" %}
+
+{% block content %}
+<section class="form-page">
+  <div class="form-heading">
+    <p class="eyebrow">NEW STAR</p>
+    <h1>Add a Star</h1>
+    <p>Enter the star’s details and connect it to a galaxy and planets.</p>
+  </div>
+
+  <form
+    class="resource-form"
+    action="/stars"
+    method="POST"
+    enctype="multipart/form-data"
+  >
+    <div class="form-group">
+      <label for="name">Star Name</label>
+      <input id="name" name="name" type="text" required>
+    </div>
+
+    <div class="form-group">
+      <label for="size">Star Size</label>
+      <input id="size" name="size" type="number" min="1" required>
+    </div>
+
+    <div class="form-group">
+      <label for="GalaxyId">Galaxy</label>
+
+      <select id="GalaxyId" name="GalaxyId" required>
+        <option value="">Select a galaxy</option>
+
+        {% for galaxy in galaxies %}
+          <option value="{{ galaxy.id }}">
+            {{ galaxy.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+
+      <textarea
+        id="description"
+        name="description"
+        rows="5"
+        required
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="planetIds">Related Planets</label>
+
+      <select id="planetIds" name="planetIds" multiple>
+        {% for planet in planets %}
+          <option value="{{ planet.id }}">
+            {{ planet.name }}
+          </option>
+        {% endfor %}
+      </select>
+
+      <small>Optional. Hold Command to select more than one planet.</small>
+    </div>
+
+    <div class="form-group">
+      <label for="image">Star Image</label>
+      <input id="image" name="image" type="file" accept="image/*">
+      <small>Optional. Maximum file size: 5 MB.</small>
+    </div>
+
+    <div class="form-actions">
+      <button class="button primary-button" type="submit">
+        Create Star
+      </button>
+
+      <a class="button secondary-button" href="/stars">
+        Cancel
+      </a>
+    </div>
+  </form>
+</section>
+{% endblock %}

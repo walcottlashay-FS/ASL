@@ -1,0 +1,68 @@
+{% extends "layout.twig" %}
+
+{% block content %}
+<section class="detail-page">
+  <div class="detail-image">
+    {% if galaxy.image %}
+      <img src="{{ galaxy.image }}" alt="{{ galaxy.name }}">
+    {% else %}
+      <div class="image-placeholder">
+        No image available
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="detail-content">
+    <p class="eyebrow">GALAXY DETAILS</p>
+    <h1>{{ galaxy.name }}</h1>
+
+    <p>
+      <strong>Size:</strong>
+      {{ galaxy.size }}
+    </p>
+
+    <p>{{ galaxy.description }}</p>
+
+    <div class="related-section">
+      <h2>Stars in This Galaxy</h2>
+
+      {% if galaxy.Stars.length %}
+        <ul class="related-list">
+          {% for star in galaxy.Stars %}
+            <li>
+              <a href="/stars/{{ star.id }}">
+                {{ star.name }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No stars are connected to this galaxy yet.</p>
+      {% endif %}
+    </div>
+
+    <div class="form-actions">
+      <a
+        class="button primary-button"
+        href="/galaxies/{{ galaxy.id }}/edit"
+      >
+        Edit Galaxy
+      </a>
+
+      <form
+        action="/galaxies/{{ galaxy.id }}?_method=DELETE"
+        method="POST"
+        onsubmit="return confirm('Are you sure you want to delete this galaxy?');"
+      >
+        <button class="button danger-button" type="submit">
+          Delete Galaxy
+        </button>
+      </form>
+
+      <a class="button secondary-button" href="/galaxies">
+        Back to Galaxies
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "layout.twig" %}
+
+{% block content %}
+<section class="empty-state error-page">
+  <p class="eyebrow">STAR TRACKER ERROR</p>
+  <h1>{{ status }}</h1>
+  <h2>{{ title }}</h2>
+  <p>{{ message }}</p>
+
+  <a class="button primary-button" href="/">
+    Return Home
+  </a>
+</section>
+{% endblock %}

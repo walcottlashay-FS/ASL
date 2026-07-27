@@ -1,0 +1,38 @@
+{% extends "layout.twig" %}
+
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">STAR TRACKER LIBRARY</p>
+  <h1>Explore the Universe</h1>
+
+  <p class="hero-text">
+    Create and manage galaxies, stars, and planets in one organized space.
+  </p>
+
+  <div class="hero-actions">
+    <a class="button primary-button" href="/galaxies">View Galaxies</a>
+    <a class="button secondary-button" href="/stars">View Stars</a>
+    <a class="button secondary-button" href="/planets">View Planets</a>
+  </div>
+</section>
+
+<section class="resource-grid">
+  <article class="resource-card">
+    <h2>Galaxies</h2>
+    <p>Manage galaxies and view the stars connected to each one.</p>
+    <a href="/galaxies">Explore Galaxies →</a>
+  </article>
+
+  <article class="resource-card">
+    <h2>Stars</h2>
+    <p>Track stars, their galaxies, and their related planets.</p>
+    <a href="/stars">Explore Stars →</a>
+  </article>
+
+  <article class="resource-card">
+    <h2>Planets</h2>
+    <p>Organize planets and connect them to one or more stars.</p>
+    <a href="/planets">Explore Planets →</a>
+  </article>
+</section>
+{% endblock %}

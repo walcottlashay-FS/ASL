@@ -1,0 +1,108 @@
+{% extends "layout.twig" %}
+
+{% block content %}
+<section class="form-page">
+  <div class="form-heading">
+    <p class="eyebrow">EDIT STAR</p>
+    <h1>Edit {{ star.name }}</h1>
+    <p>Update the star’s details, relationships, or image.</p>
+  </div>
+
+  <form
+    class="resource-form"
+    action="/stars/{{ star.id }}?_method=PUT"
+    method="POST"
+    enctype="multipart/form-data"
+  >
+    <div class="form-group">
+      <label for="name">Star Name</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        value="{{ star.name }}"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="size">Star Size</label>
+      <input
+        id="size"
+        name="size"
+        type="number"
+        min="1"
+        value="{{ star.size }}"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="GalaxyId">Galaxy</label>
+
+      <select id="GalaxyId" name="GalaxyId" required>
+        {% for galaxy in galaxies %}
+          <option
+            value="{{ galaxy.id }}"
+            {% if star.GalaxyId == galaxy.id %}selected{% endif %}
+          >
+            {{ galaxy.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        rows="5"
+        required
+      >{{ star.description }}</textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="planetIds">Related Planets</label>
+
+      <select id="planetIds" name="planetIds" multiple>
+        {% for planet in planets %}
+          <option
+            value="{{ planet.id }}"
+            {% if planet.id in selectedPlanetIds %}selected{% endif %}
+          >
+            {{ planet.name }}
+          </option>
+        {% endfor %}
+      </select>
+
+      <small>Hold Command to select or remove multiple planets.</small>
+    </div>
+
+    <div class="form-group">
+      <label for="image">Replace Star Image</label>
+
+      {% if star.image %}
+        <img
+          class="form-image-preview"
+          src="{{ star.image }}"
+          alt="{{ star.name }}"
+        >
+      {% endif %}
+
+      <input id="image" name="image" type="file" accept="image/*">
+      <small>Leave this empty to keep the current image.</small>
+    </div>
+
+    <div class="form-actions">
+      <button class="button primary-button" type="submit">
+        Save Changes
+      </button>
+
+      <a class="button secondary-button" href="/stars/{{ star.id }}">
+        Cancel
+      </a>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "layout.twig" %}
+
+{% block content %}
+<section class="form-page">
+  <div class="form-heading">
+    <p class="eyebrow">NEW PLANET</p>
+    <h1>Add a Planet</h1>
+    <p>Enter the planet’s details and connect it to one or more stars.</p>
+  </div>
+
+  <form
+    class="resource-form"
+    action="/planets"
+    method="POST"
+    enctype="multipart/form-data"
+  >
+    <div class="form-group">
+      <label for="name">Planet Name</label>
+      <input id="name" name="name" type="text" required>
+    </div>
+
+    <div class="form-group">
+      <label for="size">Planet Size</label>
+      <input id="size" name="size" type="number" min="1" required>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        rows="5"
+        required
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="starIds">Related Stars</label>
+
+      <select id="starIds" name="starIds" multiple>
+        {% for star in stars %}
+          <option value="{{ star.id }}">
+            {{ star.name }}
+
+            {% if star.Galaxy %}
+              — {{ star.Galaxy.name }}
+            {% endif %}
+          </option>
+        {% endfor %}
+      </select>
+
+      <small>Optional. Hold Command to select more than one star.</small>
+    </div>
+
+    <div class="form-group">
+      <label for="image">Planet Image</label>
+      <input id="image" name="image" type="file" accept="image/*">
+      <small>Optional. Maximum file size: 5 MB.</small>
+    </div>
+
+    <div class="form-actions">
+      <button class="button primary-button" type="submit">
+        Create Planet
+      </button>
+
+      <a class="button secondary-button" href="/planets">
+        Cancel
+      </a>
+    </div>
+  </form>
+</section>
+{% endblock %}
